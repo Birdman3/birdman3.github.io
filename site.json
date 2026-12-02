@@ -16,18 +16,17 @@
       "items": [
         {
           "titleParts": [
-            { "text": "모바일 로봇", "emphasis": true },
+            { "text": "모바일 로봇" },
             { "text": "을 활용한 자율탐사 " },
-            { "text": "기반", "emphasis": true },
+            { "text": "기반" },
             { "text": " 실내 위치 추정용 Radio Map 구축 연구" }
           ],
           "authors": ["김종현", "김해람", "김보성", "박성민", "신범주"],
-          "emphasizedAuthors": ["김종현"],
           "url": "projects.html#park2026radiomap"
         },
         {
           "titleParts": [
-            { "text": "Turtlebot4 기반 자율탐사를 이용한 실내 위치 추정용 Radio Map 구축", "emphasis": true }
+            { "text": "Turtlebot4 기반 자율탐사를 이용한 실내 위치 추정용 Radio Map 구축" }
           ],
           "authors": ["박성민", "김종현", "김해람", "김보성", "신범주"],
           "markedAuthor": "신범주",
