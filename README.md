@@ -21,7 +21,7 @@ node scripts/preview.mjs
 
 - `index.html`: 소개와 논문·프로젝트·수상실적의 세 칸 요약 (짧은 제목과 3~4줄 설명)
 - `research.html`: SLAM, 자율탐사, Radio Map
-- `projects.html`: 논문 서지 정보·DOI, 공개 프로젝트, 문제 해결 기록, 교내·교외 수상실적
+- `projects.html`: 학술지·학회 논문, 공개 프로젝트, 문제 해결 기록, 교내·교외 수상실적
 - `assets/site.css`: 반응형 디자인과 인쇄 스타일
 
 ## 내용 근거
@@ -31,4 +31,4 @@ node scripts/preview.mjs
 - [자율탐사 및 Radio Map 프로젝트](https://github.com/Birdman3/automatic_driving_with_slam): 프로젝트 설명 및 결과 이미지
 - [공동저자 홈페이지의 공개 논문 목록](https://github.com/hrkim1201-sudo/hrkim1201-sudo.github.io/blob/main/_data/publications.yml) 및 [논문 원문 정보](https://koreascience.or.kr/article/JAKO202627436149739.page?lang=en): 논문 서지 정보
 
-학적과 교내 수상실적은 본인이 제공한 내용을 반영했습니다. 수상 연도와 교외 수상실적은 제공된 자료가 없어 추가하지 않았습니다. 첫 화면의 제목·설명은 `site.json`의 `homeHighlights`, 수상 내역은 `awards`에서 수정할 수 있습니다. 내용이 바뀌면 다시 생성하세요. 사진과 연구 이미지의 권리는 원저작자에게 있습니다.
+학적과 교내 수상실적, 학회 논문의 제목·저자 순서·소속은 본인이 제공한 내용을 반영했습니다. 수상 연도와 교외 수상실적, 학회명·발표 연도·학회 논문 링크는 제공된 자료가 없어 추가하지 않았습니다. 첫 화면의 제목·설명은 `site.json`의 `homeHighlights`, 수상 내역은 `awards`, 학회 논문은 `conferencePublications`에서 수정할 수 있습니다. 내용이 바뀌면 다시 생성하세요. 사진과 연구 이미지의 권리는 원저작자에게 있습니다.

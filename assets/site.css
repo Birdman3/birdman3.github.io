@@ -91,6 +91,8 @@ img { max-width: 100%; }
 .works-group { padding-top: 2.5rem; scroll-margin-top: 1rem; }
 .works-group > .section-heading { border-top: 0; padding-top: 0; }
 .works-group .paper { margin-top: 0; }
+.publication-kind + .publication-kind { margin-top: 2rem; }
+.publication-kind > h3 { margin: 0 0 1rem; font-size: 1.125rem; }
 .award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
 .award-category { min-width: 0; padding: 1.5rem; border: 1px solid var(--line); background: var(--white); }
 .award-category h3 { margin: 0 0 1.1rem; font-size: 1.125rem; }
@@ -107,9 +109,10 @@ img { max-width: 100%; }
 .group-heading h2 { margin: 0; font: 400 1.75rem/1.2 var(--display); }
 .group-heading span { color: var(--muted); font-size: .875rem; }
 .paper { padding: 1.7rem 1.8rem; margin-top: 1.4rem; background: var(--wash); border-left: 2px solid var(--accent); scroll-margin-top: 2rem; }
-.paper h2 { margin: .8rem 0 .75rem; font: 400 clamp(1.35rem, 2.1vw, 1.75rem)/1.35 var(--display); word-break: normal; }
-.paper h2 a { text-decoration: none; }
-.paper h2 a:hover { text-decoration: underline; }
+.paper h4 { margin: .8rem 0 .75rem; font: 400 clamp(1.35rem, 2.1vw, 1.75rem)/1.35 var(--display); word-break: normal; }
+.paper h4 a { text-decoration: none; }
+.paper h4 a:hover { text-decoration: underline; }
+.paper.conference-paper h4 { font-family: var(--sans); font-size: 1.1875rem; line-height: 1.65; word-break: keep-all; }
 .paper-ko { margin: 0 0 1.3rem; color: var(--muted); font-size: .9375rem; }
 .authors, .venue { margin: .4rem 0; word-break: normal; font-size: .9375rem; }
 .authors strong { color: var(--ink); border-bottom: 1px solid var(--accent); }
