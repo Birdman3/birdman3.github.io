@@ -9,6 +9,40 @@
   "membersUrl": "https://sites.google.com/view/nextnav/members",
   "intro": "SLAM과 자율탐사로 실내 공간을 이해하고, 위치와 신호를 데이터로 연결합니다.",
   "portrait": "assets/images/sungmin-park.jpg",
+  "homeHighlights": [
+    {
+      "id": "publication",
+      "label": "논문",
+      "title": "로봇 기반 Radio Map",
+      "lines": ["자율탐사로 위치·BLE 신호를 모아", "실내 Radio Map을 구축했습니다.", "JPNT 2026 공동저자 논문입니다."],
+      "url": "projects.html#park2026radiomap",
+      "linkLabel": "논문 자세히 보기"
+    },
+    {
+      "id": "project",
+      "label": "프로젝트",
+      "title": "TurtleBot4 자율탐사",
+      "lines": ["TurtleBot4와 ROS 2를 활용해", "SLAM 지도 작성과 자율주행,", "위치·신호 데이터 수집 과정을", "하나의 흐름으로 연결했습니다."],
+      "url": "projects.html#radiomap",
+      "linkLabel": "프로젝트 자세히 보기"
+    },
+    {
+      "id": "award",
+      "label": "수상실적",
+      "title": "공공 민원 플랫폼",
+      "lines": ["디지털 경진 대회 은상", "SW 캡스톤디자인 대회 동상", "지역사회 중심 AI GPS 기반", "개인 맞춤형 플랫폼 프로젝트"],
+      "url": "projects.html#awards",
+      "linkLabel": "교내·교외 수상실적 보기"
+    }
+  ],
+  "awards": {
+    "campus": [
+      { "competition": "디지털 경진 대회", "prize": "은상" },
+      { "competition": "SW 캡스톤디자인 대회", "prize": "동상" }
+    ],
+    "external": [],
+    "project": "지역사회 중심 AI GPS 기반 개인 맞춤형 공공 민원 플랫폼"
+  },
   "interests": [
     { "name": "SLAM", "ko": "동시적 위치 추정 및 지도 작성", "description": "TurtleBot4가 실내를 이동하며 자신의 위치를 추정하고 주변 환경의 지도를 만드는 과정을 다룹니다. 실제 공간에서 지도를 구축하고 주행 데이터를 기록합니다." },
     { "name": "Autonomous Exploration", "ko": "이동 로봇의 실내 자율탐사", "description": "ROS 2와 Nav2를 활용해 로봇의 자율탐사와 웨이포인트 주행을 수행합니다. 이동 경로와 위치 데이터를 수집해 실내 공간을 관측합니다." },
