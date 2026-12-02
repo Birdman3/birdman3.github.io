@@ -13,24 +13,49 @@
     {
       "id": "publication",
       "label": "논문",
-      "title": "로봇 기반 Radio Map",
-      "lines": ["실내 위치 추정용 Radio Map을", "로봇의 자율탐사로 구축한 연구입니다.", "학술지 논문과 학회 논문을", "구분해 소개합니다."],
+      "items": [
+        {
+          "titleParts": [
+            { "text": "모바일 로봇", "emphasis": true },
+            { "text": "을 활용한 자율탐사 " },
+            { "text": "기반", "emphasis": true },
+            { "text": " 실내 위치 추정용 Radio Map 구축 연구" }
+          ],
+          "authors": ["김종현", "김해람", "김보성", "박성민", "신범주"],
+          "emphasizedAuthors": ["김종현"],
+          "url": "projects.html#park2026radiomap"
+        },
+        {
+          "titleParts": [
+            { "text": "Turtlebot4 기반 자율탐사를 이용한 실내 위치 추정용 Radio Map 구축", "emphasis": true }
+          ],
+          "authors": ["박성민", "김종현", "김해람", "김보성", "신범주"],
+          "markedAuthor": "신범주",
+          "affiliation": "한림대학교",
+          "url": "projects.html#turtlebot4-radiomap-conference"
+        }
+      ],
       "url": "projects.html#publications",
       "linkLabel": "논문 자세히 보기"
     },
     {
       "id": "project",
       "label": "프로젝트",
-      "title": "TurtleBot4 자율탐사",
-      "lines": ["TurtleBot4와 ROS 2를 활용해", "SLAM 지도 작성과 자율주행,", "위치·신호 데이터 수집 과정을", "하나의 흐름으로 연결했습니다."],
-      "url": "projects.html#radiomap",
+      "items": [
+        { "text": "바퀴형 로봇을 이용한 실내 위치 추정용 Radio Map 제작" },
+        { "text": "사족보행을 이용한 실내 위치 추정용 Radio Map 제작" },
+        { "text": "지역사회 중심 AI GPS 기반 개인 맞춤형 공공 민원 플랫폼(졸업작품)" }
+      ],
+      "url": "projects.html#development",
       "linkLabel": "프로젝트 자세히 보기"
     },
     {
       "id": "award",
       "label": "수상실적",
-      "title": "공공 민원 플랫폼",
-      "lines": ["디지털 경진 대회 은상", "SW 캡스톤디자인 대회 동상", "지역사회 중심 AI GPS 기반", "개인 맞춤형 플랫폼 프로젝트"],
+      "items": [
+        { "text": "한림대학교 디지털 경진 대회 은상" },
+        { "text": "한림대학교 SW 캡스톤디자인 대회 동상" }
+      ],
       "url": "projects.html#awards",
       "linkLabel": "교내·교외 수상실적 보기"
     }

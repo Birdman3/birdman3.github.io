@@ -40,7 +40,15 @@ function page(file, title, description, body) {
 `;
 }
 
-const homeOverview = `<section class="home-overview" aria-label="논문·프로젝트·수상실적 요약">${site.homeHighlights.map(item => `<article class="overview-card" aria-labelledby="overview-${e(item.id)}"><h2 class="overview-category" id="overview-${e(item.id)}">${e(item.label)}</h2><h3>${e(item.title)}</h3><p class="overview-description">${item.lines.map(line => `<span>${e(line)}</span>`).join('\n')}</p>${link(item.url,item.linkLabel,'underlink overview-link')}</article>`).join('')}</section>`;
+function overviewEntry(entry) {
+  const title = entry.titleParts
+    ? entry.titleParts.map(part => part.emphasis ? `<strong><em>${e(part.text)}</em></strong>` : e(part.text)).join('')
+    : e(entry.text);
+  const titleMarkup = entry.url ? `<a href="${e(entry.url)}">${title}</a>` : title;
+  const authors = entry.authors ? `<p class="overview-authors">${entry.authors.map(name => `${entry.emphasizedAuthors?.includes(name) ? `<strong><em>${e(name)}</em></strong>` : e(name)}${name === entry.markedAuthor ? '<sup>*</sup>' : ''}`).join(', ')}${entry.affiliation ? `(${e(entry.affiliation)})` : ''}</p>` : '';
+  return `<li><p class="overview-entry-title">${titleMarkup}</p>${authors}</li>`;
+}
+const homeOverview = `<section class="home-overview" aria-label="논문·프로젝트·수상실적 목록">${site.homeHighlights.map(item => `<article class="overview-card" aria-labelledby="overview-${e(item.id)}"><h2 class="overview-category" id="overview-${e(item.id)}">${e(item.label)}</h2><ul class="overview-list">${item.items.map(overviewEntry).join('')}</ul>${link(item.url,item.linkLabel,'underlink overview-link')}</article>`).join('')}</section>`;
 const home = `<section class="hero" aria-labelledby="intro-name"><div class="hero-copy"><p class="eyebrow" lang="en">Robotics &amp; Indoor Localization</p><h1 id="intro-name"><span lang="en">${e(site.nameEn)}</span><span class="ko-name">${e(site.nameKo)}</span></h1><p class="role">${e(site.affiliation)}<br>${link(site.labUrl,site.lab)}</p><p class="intro">${e(site.intro)}</p><div class="actions">${link(site.github,'GitHub')}${link('research.html','연구 분야')}${link('publications.html','논문 목록')}</div></div><figure class="portrait"><img src="${e(site.portrait)}" width="480" height="600" alt="${e(site.nameKo)} 프로필 사진"><figcaption lang="en">SLAM · ROBOTICS · RADIO MAP</figcaption></figure></section>
 ${homeOverview}`;
 

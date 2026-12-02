@@ -41,12 +41,17 @@ img { max-width: 100%; }
 .portrait { margin: 0; }
 .portrait img { width: 100%; height: auto; max-height: 20rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; display: block; border: .45rem solid white; box-shadow: 0 .4rem 1.4rem #26354a12; }
 .portrait figcaption { margin-top: .8rem; text-align: center; color: var(--muted); font-size: .75rem; letter-spacing: .075em; }
-.home-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: 2.25rem 0 3rem; }
+.home-overview { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; padding: 2.25rem 0 3rem; }
 .overview-card { display: flex; flex-direction: column; min-width: 0; padding-top: .75rem; border-top: 1px solid var(--ink); }
 .overview-category { margin: 0 0 .85rem; color: var(--accent); font-size: .9375rem; font-weight: 650; }
-.overview-card h3 { margin: 0 0 .85rem; font-size: 1.25rem; line-height: 1.45; letter-spacing: -.04em; }
-.overview-description { margin: 0 0 1.25rem; color: var(--muted); font-size: 1rem; line-height: 1.9; }
-.overview-description span { display: block; }
+.overview-list { margin: 0 0 1.4rem; padding-left: 1.15rem; font-size: 1rem; line-height: 1.8; }
+.overview-list li { padding-left: .1rem; }
+.overview-list li + li { margin-top: 1.15rem; }
+.overview-list li::marker { color: var(--accent); }
+.overview-entry-title { margin: 0; }
+.overview-entry-title a { text-decoration: none; }
+.overview-entry-title a:hover { text-decoration: underline; }
+.overview-authors { margin: .4rem 0 0; color: var(--muted); font-size: .9375rem; }
 .overview-link { margin-top: auto; align-self: start; }
 .section-heading { margin: 0 0 1.4rem; padding-top: .75rem; border-top: 1px solid var(--ink); font-size: 1rem; font-weight: 650; }
 .project-figure { margin: 0; }
