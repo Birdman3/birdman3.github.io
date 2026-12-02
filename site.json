@@ -1,0 +1,25 @@
+{
+  "nameKo": "박성민",
+  "nameEn": "Sungmin Park",
+  "github": "https://github.com/Birdman3",
+  "url": "https://birdman3.github.io/",
+  "affiliation": "한림대학교 소프트웨어학부 4학년 · 졸업유예",
+  "lab": "차세대항법연구실 · Next Navigation Laboratory",
+  "labUrl": "https://sites.google.com/view/nextnav/home",
+  "membersUrl": "https://sites.google.com/view/nextnav/members",
+  "intro": "SLAM과 자율탐사로 실내 공간을 이해하고, 위치와 신호를 데이터로 연결합니다.",
+  "portrait": "assets/images/sungmin-park.jpg",
+  "interests": [
+    { "name": "SLAM", "ko": "동시적 위치 추정 및 지도 작성", "description": "TurtleBot4가 실내를 이동하며 자신의 위치를 추정하고 주변 환경의 지도를 만드는 과정을 다룹니다. 실제 공간에서 지도를 구축하고 주행 데이터를 기록합니다." },
+    { "name": "Autonomous Exploration", "ko": "이동 로봇의 실내 자율탐사", "description": "ROS 2와 Nav2를 활용해 로봇의 자율탐사와 웨이포인트 주행을 수행합니다. 이동 경로와 위치 데이터를 수집해 실내 공간을 관측합니다." },
+    { "name": "Radio Map", "ko": "실내 위치 추정을 위한 무선 신호 지도", "description": "로봇의 위치와 BLE 수신 신호 세기(RSSI)를 함께 기록합니다. 수집한 데이터를 공간 위에 시각화하고, 핑거프린팅 기반 실내 위치 추정에 사용할 Radio Map을 구축합니다." }
+  ],
+  "projects": [
+    { "id": "radiomap", "category": "Robotics · Indoor Mapping", "name": "TurtleBot4 자율탐사와 Radio Map 구축", "description": "실내 자율탐사, SLAM 지도 생성, 웨이포인트 주행과 BLE 신호 수집을 연결한 프로젝트입니다. 로봇의 이동 경로에 따른 RSSI를 기록하고 Radio Map으로 시각화했습니다.", "image": "assets/images/radiomap.png", "imageAlt": "TurtleBot4로 수집한 실내 BLE 신호의 Radio Map 시각화", "tags": ["ROS 2 Humble", "TurtleBot4", "SLAM", "Nav2", "BLE"], "url": "https://github.com/Birdman3/automatic_driving_with_slam", "details": ["SLAM으로 실내 환경 지도 생성", "path_logger와 ble_scan으로 위치·RSSI 수집", "50cm 간격 Radio Map 시각화"] },
+    { "id": "dds", "category": "Systems · Troubleshooting", "name": "ROS 2 센서 통신 문제 진단과 복구", "description": "토픽은 보이지만 센서 데이터를 수신하지 못하는 문제를 분석했습니다. Create 3의 Fast DDS Discovery Server 설정을 수정하고 배터리, LiDAR, Odometry, IMU의 실제 수신을 확인한 과정을 기록했습니다.", "tags": ["ROS 2", "Fast DDS", "Raspberry Pi", "Linux"], "url": "https://github.com/Birdman3/turtlebot4-ros2-troubleshooting", "details": ["네트워크 연결과 Publisher Discovery를 분리해 진단", "Discovery Server 설정 불일치 수정", "주요 센서 토픽의 실제 메시지 수신 검증"] },
+    { "id": "setup", "category": "Documentation · Development Environment", "name": "TurtleBot4 설정과 개발 환경 기록", "description": "로봇에서 일부 토픽만 보이는 문제와 Discovery Server 자동 시작 복구, WSL의 연결·DNS 문제를 정리했습니다. 복구한 항목과 추가 검증이 필요한 항목을 구분해 기록했습니다.", "tags": ["TurtleBot4", "WSL", "Ubuntu", "Documentation"], "url": "https://github.com/Birdman3/Turtlebot4_project", "details": ["로봇 측 토픽·노드 조회 복구 기록", "Discovery Server 서비스 active·enabled 확인", "WSL 네트워크 문제와 후속 검증 항목 정리"] }
+  ],
+  "publications": [
+    { "id": "park2026radiomap", "year": "2026", "type": "국내 학술지 · 공동저자", "title": "Autonomous Exploration-Based Radio Map Construction for Indoor Localization Using a Mobile Robot Platform", "titleKo": "모바일 로봇을 활용한 자율탐사 기반 실내 위치 추정용 Radio Map 구축 연구", "authors": ["Jonghyeon Kim", "Haeram Kim", "Boseong Kim", "Sungmin Park", "Beomju Shin"], "venue": "Journal of Positioning, Navigation, and Timing", "volume": "15", "issue": "3", "pages": "381–389", "doi": "10.11003/JPNT.2026.15.3.381", "source": "https://koreascience.or.kr/article/JAKO202627436149739.page?lang=en" }
+  ]
+}
