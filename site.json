@@ -51,7 +51,8 @@
     },
     {
       "id": "award",
-      "label": "수상실적",
+      "label": "수상실적 및 특허",
+      "includePatents": true,
       "items": [
         { "text": "한림대학교 디지털 경진 대회 은상" },
         { "text": "한림대학교 SW 캡스톤디자인 대회 동상" }
