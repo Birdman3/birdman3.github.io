@@ -7,7 +7,8 @@
   "lab": "차세대항법연구실 · Next Navigation Laboratory",
   "labUrl": "https://sites.google.com/view/nextnav/home",
   "membersUrl": "https://sites.google.com/view/nextnav/members",
-  "intro": "SLAM과 자율탐사로 실내 공간을 이해하고, 위치와 신호를 데이터로 연결합니다.",
+  "email": "psmin0217@naver.com",
+  "orcid": "https://orcid.org/0009-0007-4123-3774",
   "portrait": "assets/images/sungmin-park.jpg",
   "homeHighlights": [
     {
@@ -22,7 +23,7 @@
             { "text": " 실내 위치 추정용 Radio Map 구축 연구" }
           ],
           "authors": ["김종현", "김해람", "김보성", "박성민", "신범주"],
-          "url": "projects.html#park2026radiomap"
+          "url": "publications.html#park2026radiomap"
         },
         {
           "titleParts": [
@@ -31,10 +32,10 @@
           "authors": ["박성민", "김종현", "김해람", "김보성", "신범주"],
           "markedAuthor": "신범주",
           "affiliation": "한림대학교",
-          "url": "projects.html#turtlebot4-radiomap-conference"
+          "url": "publications.html#turtlebot4-radiomap-conference"
         }
       ],
-      "url": "projects.html#publications",
+      "url": "publications.html",
       "linkLabel": "논문 자세히 보기"
     },
     {
@@ -80,6 +81,7 @@
   "conferencePublications": [
     {
       "id": "turtlebot4-radiomap-conference",
+      "category": "domestic-proceedings",
       "title": "Turtlebot4 기반 자율탐사를 이용한 실내 위치 추정용 Radio Map 구축",
       "authors": ["박성민", "김종현", "김해람", "김보성", "신범주"],
       "markedAuthor": "신범주",
@@ -87,6 +89,6 @@
     }
   ],
   "publications": [
-    { "id": "park2026radiomap", "year": "2026", "type": "국내 학술지 · 공동저자", "title": "Autonomous Exploration-Based Radio Map Construction for Indoor Localization Using a Mobile Robot Platform", "titleKo": "모바일 로봇을 활용한 자율탐사 기반 실내 위치 추정용 Radio Map 구축 연구", "authors": ["Jonghyeon Kim", "Haeram Kim", "Boseong Kim", "Sungmin Park", "Beomju Shin"], "venue": "Journal of Positioning, Navigation, and Timing", "volume": "15", "issue": "3", "pages": "381–389", "doi": "10.11003/JPNT.2026.15.3.381", "source": "https://koreascience.or.kr/article/JAKO202627436149739.page?lang=en" }
+    { "id": "park2026radiomap", "category": "domestic-journals", "year": "2026", "type": "국내 학술지 · 공동저자", "title": "Autonomous Exploration-Based Radio Map Construction for Indoor Localization Using a Mobile Robot Platform", "titleKo": "모바일 로봇을 활용한 자율탐사 기반 실내 위치 추정용 Radio Map 구축 연구", "authors": ["Jonghyeon Kim", "Haeram Kim", "Boseong Kim", "Sungmin Park", "Beomju Shin"], "venue": "Journal of Positioning, Navigation, and Timing", "volume": "15", "issue": "3", "pages": "381–389", "doi": "10.11003/JPNT.2026.15.3.381", "source": "https://koreascience.or.kr/article/JAKO202627436149739.page?lang=en" }
   ]
 }

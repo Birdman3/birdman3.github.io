@@ -4,7 +4,7 @@
 
 ## 내용 수정
 
-이름, 소개, 소속, 프로젝트와 논문은 `site.json`에서 수정합니다. `portrait`에는 본인 프로필 사진 경로를 넣습니다. 수정 후 Node.js에서 다음 명령을 실행하면 세 페이지가 갱신됩니다. 별도 패키지 설치는 필요하지 않습니다.
+이름, 이메일·ORCID, 소속, 프로젝트와 논문은 `site.json`에서 수정합니다. `portrait`에는 본인 프로필 사진 경로를 넣습니다. 수정 후 Node.js에서 다음 명령을 실행하면 네 페이지가 갱신됩니다. 별도 패키지 설치는 필요하지 않습니다.
 
 ```sh
 node scripts/build.mjs
@@ -21,7 +21,8 @@ node scripts/preview.mjs
 
 - `index.html`: 소개와 논문·프로젝트·수상실적의 세 칸 목록 (논문 2편과 저자, 프로젝트 3개, 수상실적 2개)
 - `research.html`: SLAM, 자율탐사, Radio Map
-- `projects.html`: 학술지·학회 논문, 공개 프로젝트, 문제 해결 기록, 교내·교외 수상실적
+- `projects.html`: 공개 프로젝트, 문제 해결 기록, 교내·교외 수상실적
+- `publications.html`: Under reviews, International journals, Domestic journals, International proceedings, Domestic proceedings, Patents
 - `assets/site.css`: 반응형 디자인과 인쇄 스타일
 
 ## 내용 근거
@@ -32,3 +33,5 @@ node scripts/preview.mjs
 - [공동저자 홈페이지의 공개 논문 목록](https://github.com/hrkim1201-sudo/hrkim1201-sudo.github.io/blob/main/_data/publications.yml) 및 [논문 원문 정보](https://koreascience.or.kr/article/JAKO202627436149739.page?lang=en): 논문 서지 정보
 
 학적과 교내 수상실적, 학회 논문의 제목·저자 순서·소속은 본인이 제공한 내용을 반영했습니다. 수상 연도와 교외 수상실적, 학회명·발표 연도·학회 논문 링크는 제공된 자료가 없어 추가하지 않았습니다. About의 논문·프로젝트·수상 목록은 본인이 지정한 문구를 사용합니다. 첫 화면 목록은 `site.json`의 `homeHighlights.items`에서 수정하며 `titleParts`로 제목의 강조 부분을 지정할 수 있습니다. 상세 수상 내역은 `awards`, 학회 논문은 `conferencePublications`에서 수정할 수 있습니다. 내용이 바뀌면 다시 생성하세요. 사진과 연구 이미지의 권리는 원저작자에게 있습니다.
+
+연락처는 `email`과 `orcid`에서 수정합니다. 논문과 학회 발표의 `category`는 `under-reviews`, `international-journals`, `domestic-journals`, `international-proceedings`, `domestic-proceedings`, `patents` 중 하나를 사용합니다. 등록된 항목이 없는 분류는 빈 상태 안내를 표시합니다.

@@ -8,10 +8,10 @@ const site = JSON.parse(await readFile(resolve(root, 'site.json'), 'utf8'));
 const styleVersion = createHash('sha256').update(await readFile(resolve(root, 'assets/site.css'))).digest('hex').slice(0, 12);
 const e = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const link = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${e(url)}">${e(text)}</a>`;
-const nav = [['index.html','About'],['research.html','Research'],['projects.html','Projects']];
+const nav = [['index.html','About'],['research.html','Research'],['projects.html','Projects'],['publications.html','Publication']];
 const tags = items => `<ul class="tags" aria-label="사용 기술">${items.map(item => `<li>${e(item)}</li>`).join('')}</ul>`;
-const paper = p => `<article class="paper" id="${e(p.id)}"><p class="eyebrow">${e(p.year)} <span aria-hidden="true">·</span> ${e(p.type)}</p><h4 lang="en">${link(p.source,p.title)}</h4><p class="paper-ko">${e(p.titleKo)}</p><p class="authors" lang="en">${p.authors.map(name => name === site.nameEn ? `<strong>${e(name)}</strong>` : e(name)).join(', ')}</p><p class="venue" lang="en"><i>${e(p.venue)}</i>, ${e(p.volume)}(${e(p.issue)}), ${e(p.pages)} (${e(p.year)}).</p><div class="paper-links">${link(`https://doi.org/${p.doi}`,`DOI ${p.doi}`)}${link(p.source,'논문 정보')}</div></article>`;
-const conferencePaper = p => `<article class="paper conference-paper" id="${e(p.id)}"><p class="eyebrow">학회 논문</p><h4>${e(p.title)}</h4><p class="authors">${p.authors.map(name => `${name === site.nameKo ? `<strong>${e(name)}</strong>` : e(name)}${name === p.markedAuthor ? '<sup>*</sup>' : ''}`).join(', ')}</p><p class="venue">(${e(p.affiliation)})</p></article>`;
+const paper = p => `<article class="paper" id="${e(p.id)}"><p class="eyebrow">${e(p.year)} <span aria-hidden="true">·</span> ${e(p.type)}</p><h3 lang="en">${link(p.source,p.title)}</h3><p class="paper-ko">${e(p.titleKo)}</p><p class="authors" lang="en">${p.authors.map(name => name === site.nameEn ? `<strong>${e(name)}</strong>` : e(name)).join(', ')}</p><p class="venue" lang="en"><i>${e(p.venue)}</i>, ${e(p.volume)}(${e(p.issue)}), ${e(p.pages)} (${e(p.year)}).</p><div class="paper-links">${link(`https://doi.org/${p.doi}`,`DOI ${p.doi}`)}${link(p.source,'논문 정보')}</div></article>`;
+const conferencePaper = p => `<article class="paper conference-paper" id="${e(p.id)}"><p class="eyebrow">학회 논문</p><h3>${e(p.title)}</h3><p class="authors">${p.authors.map(name => `${name === site.nameKo ? `<strong>${e(name)}</strong>` : e(name)}${name === p.markedAuthor ? '<sup>*</sup>' : ''}`).join(', ')}</p><p class="venue">(${e(p.affiliation)})</p></article>`;
 function page(file, title, description, body) {
   const canonical = new URL(file === 'index.html' ? '' : file, site.url).href;
   return `<!doctype html>
@@ -49,7 +49,7 @@ function overviewEntry(entry) {
   return `<li><p class="overview-entry-title">${titleMarkup}</p>${authors}</li>`;
 }
 const homeOverview = `<section class="home-overview" aria-label="논문·프로젝트·수상실적 목록">${site.homeHighlights.map(item => `<article class="overview-card" aria-labelledby="overview-${e(item.id)}"><h2 class="overview-category" id="overview-${e(item.id)}">${e(item.label)}</h2><ul class="overview-list">${item.items.map(overviewEntry).join('')}</ul>${link(item.url,item.linkLabel,'underlink overview-link')}</article>`).join('')}</section>`;
-const home = `<section class="hero" aria-labelledby="intro-name"><div class="hero-copy"><p class="eyebrow" lang="en">Robotics &amp; Indoor Localization</p><h1 id="intro-name"><span lang="en">${e(site.nameEn)}</span><span class="ko-name">${e(site.nameKo)}</span></h1><p class="role">${e(site.affiliation)}<br>${link(site.labUrl,site.lab)}</p><p class="intro">${e(site.intro)}</p><div class="actions">${link(site.github,'GitHub')}${link('research.html','연구 분야')}${link('publications.html','논문 목록')}</div></div><figure class="portrait"><img src="${e(site.portrait)}" width="480" height="600" alt="${e(site.nameKo)} 프로필 사진"><figcaption lang="en">SLAM · ROBOTICS · RADIO MAP</figcaption></figure></section>
+const home = `<section class="hero" aria-labelledby="intro-name"><div class="hero-copy"><p class="eyebrow" lang="en">Robotics &amp; Indoor Localization</p><h1 id="intro-name"><span lang="en">${e(site.nameEn)}</span><span class="ko-name">${e(site.nameKo)}</span></h1><p class="role">${e(site.affiliation)}<br>${link(site.labUrl,site.lab)}</p><div class="contact-info" aria-label="연락처 및 연구자 정보"><a href="mailto:${e(site.email)}">${e(site.email)}</a><a href="${e(site.orcid)}" lang="en">ORCID · ${e(site.orcid.split("/").pop())}</a></div><div class="actions">${link(site.github,'GitHub')}${link('research.html','연구 분야')}${link('publications.html','논문 목록')}</div></div><figure class="portrait"><img src="${e(site.portrait)}" width="480" height="600" alt="${e(site.nameKo)} 프로필 사진"><figcaption lang="en">SLAM · ROBOTICS · RADIO MAP</figcaption></figure></section>
 ${homeOverview}`;
 
 const heading = (eyebrow, title, description) => `<header class="page-heading"><p class="eyebrow">${e(eyebrow)}</p><h1 lang="en">${e(title)}</h1><p>${e(description)}</p></header>`;
@@ -57,13 +57,27 @@ const research = `<div class="inner-page">${heading('연구 분야','Research','
 const projectArticles = site.projects.map(p => `<article class="project" id="${e(p.id)}"><div class="project-label"><p class="eyebrow" lang="en">${e(p.category)}</p>${p.image ? `<a class="project-thumbnail" href="${e(p.image)}" aria-label="Radio Map 이미지 크게 보기"><img src="${e(p.image)}" width="1000" height="740" loading="lazy" alt="${e(p.imageAlt)}"></a>` : `<span class="project-symbol" aria-hidden="true">${p.id === 'dds' ? '{ / }' : '&lt; / &gt;'}</span>`}</div><div class="project-content"><h3>${e(p.name)}</h3><p>${e(p.description)}</p><ul class="project-details">${p.details.map(d => `<li>${e(d)}</li>`).join('')}</ul>${tags(p.tags)}${link(p.url,'GitHub에서 프로젝트 보기','underlink')}</div></article>`).join('');
 const awardList = entries => `<ul class="award-list">${entries.map(item => `<li><span>${e(item.competition)}</span><strong>${e(item.prize)}</strong></li>`).join('')}</ul>`;
 const awards = `<section id="awards" class="works-group"><h2 class="section-heading">수상실적 · Awards</h2><div class="award-grid"><section class="award-category" aria-labelledby="campus-awards"><h3 id="campus-awards">교내</h3>${awardList(site.awards.campus)}<p class="award-project"><span>관련 프로젝트</span>${e(site.awards.project)}</p></section><section class="award-category" aria-labelledby="external-awards"><h3 id="external-awards">교외</h3>${site.awards.external.length ? awardList(site.awards.external) : '<p class="empty-state">등록된 교외 수상실적이 없습니다.</p>'}</section></div></section>`;
-const publications = `<section id="publications" class="works-group"><h2 class="section-heading">논문 · Publications</h2><section class="publication-kind" aria-labelledby="journal-heading"><h3 id="journal-heading">학술지 논문</h3>${site.publications.map(paper).join('')}</section><section class="publication-kind" aria-labelledby="conference-heading"><h3 id="conference-heading">학회 논문</h3>${site.conferencePublications.map(conferencePaper).join('')}</section></section>`;
-const works = `<div class="inner-page">${heading('논문·프로젝트·수상실적','Projects','이동 로봇과 실내 위치 추정에 관한 공동 연구, 공개 프로젝트와 교내·교외 수상 기록입니다.')}<nav class="works-index" aria-label="프로젝트 분류"><a href="#publications">논문</a><a href="#development">프로젝트</a><a href="#awards">수상실적</a></nav>${publications}<section id="development" class="works-group"><h2 class="section-heading">프로젝트 · Projects</h2><div class="project-list">${projectArticles}</div></section>${awards}</div>`;
+const publicationGroups = [
+  ['under-reviews', 'Under reviews'],
+  ['international-journals', 'International journals'],
+  ['domestic-journals', 'Domestic journals'],
+  ['international-proceedings', 'International proceedings'],
+  ['domestic-proceedings', 'Domestic proceedings'],
+  ['patents', 'Patents']
+];
+const publicationSections = publicationGroups.map(([id, title]) => {
+  const entries = site.publications.filter(p => p.category === id).map(paper)
+    .concat(site.conferencePublications.filter(p => p.category === id).map(conferencePaper));
+  return `<section id="${id}" class="works-group publication-group" aria-labelledby="${id}-heading"><h2 class="section-heading" id="${id}-heading" lang="en">${title}</h2>${entries.length ? entries.join('') : '<p class="empty-state">등록된 항목이 없습니다.</p>'}</section>`;
+}).join('');
+const publications = `<div class="inner-page">${heading('논문·학술대회·특허','Publication','학술지 논문, 학술대회 발표와 특허를 분류별로 정리합니다.')}<nav class="works-index publication-index" aria-label="논문 분류" lang="en">${publicationGroups.map(([id, title]) => link('#' + id, title)).join('')}</nav>${publicationSections}</div>`;
+const works = `<div class="inner-page">${heading('프로젝트·수상실적','Projects','이동 로봇과 실내 위치 추정에 관한 공개 프로젝트와 교내·교외 수상 기록입니다.')}<nav class="works-index" aria-label="프로젝트 분류"><a href="#development">프로젝트</a><a href="#awards">수상실적</a></nav><section id="development" class="works-group"><h2 class="section-heading">프로젝트 · Projects</h2><div class="project-list">${projectArticles}</div></section>${awards}<aside class="research-note" id="publications"><h2>논문 · Publication</h2><p>학술지와 학술대회 논문은 Publication 페이지에서 확인할 수 있습니다.</p>${link('publications.html','논문 목록 보기','underlink')}<ul>${site.publications.concat(site.conferencePublications).map(p => `<li id="${e(p.id)}">${link('publications.html#' + p.id, p.titleKo || p.title)}</li>`).join('')}</ul></aside></div>`;
 const pages = [
   ['index.html','About',`${site.nameKo}의 SLAM 연구, 이동 로봇 프로젝트, 논문과 수상실적.`,home],
   ['research.html','Research','SLAM, 실내 자율탐사, Radio Map 구축 연구 분야.',research],
-  ['projects.html','Projects','이동 로봇과 실내 위치 추정에 관한 논문, 공개 프로젝트와 교내·교외 수상실적.',works]
+  ['projects.html','Projects','이동 로봇과 실내 위치 추정에 관한 공개 프로젝트와 교내·교외 수상실적.',works],
+  ['publications.html','Publication','박성민의 심사 중 논문, 국내외 학술지와 학술대회 논문, 특허 목록.',publications]
 ];
-for (const [file,title,description,body] of pages) await writeFile(resolve(root,file),page(file,title,description,body.replaceAll('publications.html#park2026radiomap','projects.html#park2026radiomap').replaceAll('publications.html','projects.html#publications')));
+for (const [file,title,description,body] of pages) await writeFile(resolve(root,file),page(file,title,description,body));
 await writeFile(resolve(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([file]) => `<url><loc>${new URL(file === 'index.html' ? '' : file,site.url).href}</loc></url>`).join('')}</urlset>\n`);
 console.log(`Built ${pages.length} pages for ${site.nameEn}.`);
