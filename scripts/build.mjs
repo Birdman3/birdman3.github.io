@@ -32,7 +32,7 @@ function page(file, title, description, body) {
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
-  <header class="masthead"><div class="wrap nav-row"><a class="wordmark" href="index.html" lang="en">Sungmin Park<span class="wordmark-dot" aria-hidden="true">.</span></a><nav aria-label="주 메뉴">${nav.map(([href,label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''} lang="en">${label}</a>`).join('')}</nav></div></header>
+  <header class="masthead"><div class="wrap nav-row"><a class="wordmark" href="index.html" lang="en">Sungmin Park's Resume</a><nav aria-label="주 메뉴">${nav.map(([href,label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ''} lang="en">${label}</a>`).join('')}</nav></div></header>
   <main id="main" class="wrap" tabindex="-1">${body}</main>
   <footer class="site-footer"><div class="wrap footer-row"><p>${e(site.nameKo)} <span class="footer-divider" aria-hidden="true">/</span> ${e(site.nameEn)}</p><div class="footer-links">${link(site.github,'GitHub')}${link(site.membersUrl,'연구실 구성원')}${link(site.labUrl,'NNL')}</div></div></footer>
 </body>
