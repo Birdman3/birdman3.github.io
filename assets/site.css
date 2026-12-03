@@ -105,9 +105,7 @@ img { max-width: 100%; }
 .works-group .paper { margin-top: 0; }
 .publication-kind + .publication-kind { margin-top: 2rem; }
 .publication-kind > h3 { margin: 0 0 1rem; font-size: 1.125rem; }
-.award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
-.award-category { min-width: 0; padding: 1.5rem; border: 1px solid var(--line); background: var(--white); }
-.award-category h3 { margin: 0 0 1.1rem; font-size: 1.125rem; }
+.award-panel { min-width: 0; padding: 1.5rem; border: 1px solid var(--line); background: var(--white); }
 .award-list { list-style: none; margin: 0; padding: 0; }
 .award-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
 .award-list strong { flex-shrink: 0; color: var(--accent); }
@@ -167,7 +165,7 @@ img { max-width: 100%; }
   .role, .contact-info, .actions { grid-column: 1 / -1; margin: 0; }
   .role { padding-top: .4rem; font-size: .875rem; }
   .actions { padding-top: .25rem; gap: 1.25rem; }
-  .ledger, .project, .publication-catalog, .award-grid { grid-template-columns: 1fr; }
+  .ledger, .project, .publication-catalog { grid-template-columns: 1fr; }
   .home-overview { padding: 1.75rem 0 2.5rem; }
   .notes-preview { gap: 1rem; padding: 2rem 0 2.5rem; }
   .inner-page { padding: 2.5rem 0 3.5rem; }
