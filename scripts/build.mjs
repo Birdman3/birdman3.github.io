@@ -57,6 +57,7 @@ const research = `<div class="inner-page">${heading('연구 분야','Research','
 const projectArticles = site.projects.map(p => `<article class="project" id="${e(p.id)}"><div class="project-label"><p class="eyebrow" lang="en">${e(p.category)}</p>${p.image ? `<a class="project-thumbnail" href="${e(p.image)}" aria-label="Radio Map 이미지 크게 보기"><img src="${e(p.image)}" width="1000" height="740" loading="lazy" alt="${e(p.imageAlt)}"></a>` : `<span class="project-symbol" aria-hidden="true">${p.id === 'dds' ? '{ / }' : '&lt; / &gt;'}</span>`}</div><div class="project-content"><h3>${e(p.name)}</h3><p>${e(p.description)}</p><ul class="project-details">${p.details.map(d => `<li>${e(d)}</li>`).join('')}</ul>${tags(p.tags)}${link(p.url,'GitHub에서 프로젝트 보기','underlink')}</div></article>`).join('');
 const awardList = entries => `<ul class="award-list">${entries.map(item => `<li><span>${e(item.competition)}</span><strong>${e(item.prize)}</strong></li>`).join('')}</ul>`;
 const awards = `<section id="awards" class="works-group"><h2 class="section-heading">수상실적 · Awards</h2><div class="award-grid"><section class="award-category" aria-labelledby="campus-awards"><h3 id="campus-awards">교내</h3>${awardList(site.awards.campus)}<p class="award-project"><span>관련 프로젝트</span>${e(site.awards.project)}</p></section><section class="award-category" aria-labelledby="external-awards"><h3 id="external-awards">교외</h3>${site.awards.external.length ? awardList(site.awards.external) : '<p class="empty-state">등록된 교외 수상실적이 없습니다.</p>'}</section></div></section>`;
+const patent = p => `<article class="paper conference-paper" id="${e(p.id)}"><p class="eyebrow">${e(p.status)}</p><h3>${e(p.title)}</h3><p>${e(p.summary)}</p><ul class="project-details">${p.details.map(detail => `<li>${e(detail)}</li>`).join('')}</ul></article>`;
 const publicationGroups = [
   ['under-reviews', 'Under reviews'],
   ['international-journals', 'International journals'],
@@ -67,7 +68,8 @@ const publicationGroups = [
 ];
 const publicationSections = publicationGroups.map(([id, title]) => {
   const entries = site.publications.filter(p => p.category === id).map(paper)
-    .concat(site.conferencePublications.filter(p => p.category === id).map(conferencePaper));
+    .concat(site.conferencePublications.filter(p => p.category === id).map(conferencePaper))
+    .concat(id === 'patents' ? (site.patents || []).map(patent) : []);
   return `<section id="${id}" class="works-group publication-group" aria-labelledby="${id}-heading"><h2 class="section-heading" id="${id}-heading" lang="en">${title}</h2>${entries.length ? entries.join('') : '<p class="empty-state">등록된 항목이 없습니다.</p>'}</section>`;
 }).join('');
 const publications = `<div class="inner-page">${heading('논문·학술대회·특허','Publication','학술지 논문, 학술대회 발표와 특허를 분류별로 정리합니다.')}<nav class="works-index publication-index" aria-label="논문 분류" lang="en">${publicationGroups.map(([id, title]) => link('#' + id, title)).join('')}</nav>${publicationSections}</div>`;

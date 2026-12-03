@@ -88,6 +88,20 @@
       "affiliation": "한림대학교"
     }
   ],
+  "patents": [
+    {
+      "id": "coastal-route-guidance",
+      "title": "목적지 도착 희망시간과 해안 환경의 시공간적 변화를 고려한 최적 경로 안내 방법 및 시스템",
+      "status": "발명신고",
+      "summary": "사용자의 출발지, 목적지와 도착 희망시간을 바탕으로 가용 여유시간을 계산하고, 해안도로를 선택적으로 포함하는 경로를 안내하는 방법 및 시스템입니다.",
+      "details": [
+        "일반 경로의 예상 도착시간과 도착 희망시간의 차이로 가용 여유시간을 산출하고, 출발지와 목적지 사이 또는 인접 지역의 해안도로 후보 구간을 탐색합니다.",
+        "날씨, 교통량, 사고, 도로 공사와 통제 등의 실시간·예측 정보를 바탕으로 주행에 적합한 구간을 선별하고, 경관 가치와 추가 소요시간을 평가합니다.",
+        "가용 여유시간 내에서 도착 희망시간을 만족하는 해안 우회경로를 생성하고, 경관성·이동시간·교통·기상·주행 안전성을 고려해 최적 경로를 결정합니다.",
+        "여유시간이 부족하면 해안도로 우회 비율을 줄이거나 최소시간 경로를 제공하며, 주행 중 상황 변화에 따라 잔여 가용시간과 경로를 동적으로 갱신합니다."
+      ]
+    }
+  ],
   "publications": [
     { "id": "park2026radiomap", "category": "domestic-journals", "year": "2026", "type": "국내 학술지 · 공동저자", "title": "Autonomous Exploration-Based Radio Map Construction for Indoor Localization Using a Mobile Robot Platform", "titleKo": "모바일 로봇을 활용한 자율탐사 기반 실내 위치 추정용 Radio Map 구축 연구", "authors": ["Jonghyeon Kim", "Haeram Kim", "Boseong Kim", "Sungmin Park", "Beomju Shin"], "venue": "Journal of Positioning, Navigation, and Timing", "volume": "15", "issue": "3", "pages": "381–389", "doi": "10.11003/JPNT.2026.15.3.381", "source": "https://koreascience.or.kr/article/JAKO202627436149739.page?lang=en" }
   ]

@@ -34,4 +34,4 @@ node scripts/preview.mjs
 
 학적과 교내 수상실적, 학회 논문의 제목·저자 순서·소속은 본인이 제공한 내용을 반영했습니다. 수상 연도와 교외 수상실적, 학회명·발표 연도·학회 논문 링크는 제공된 자료가 없어 추가하지 않았습니다. About의 논문·프로젝트·수상 목록은 본인이 지정한 문구를 사용합니다. 첫 화면 목록은 `site.json`의 `homeHighlights.items`에서 수정하며 `titleParts`로 제목의 강조 부분을 지정할 수 있습니다. 상세 수상 내역은 `awards`, 학회 논문은 `conferencePublications`에서 수정할 수 있습니다. 내용이 바뀌면 다시 생성하세요. 사진과 연구 이미지의 권리는 원저작자에게 있습니다.
 
-연락처는 `email`과 `orcid`에서 수정합니다. 논문과 학회 발표의 `category`는 `under-reviews`, `international-journals`, `domestic-journals`, `international-proceedings`, `domestic-proceedings`, `patents` 중 하나를 사용합니다. 등록된 항목이 없는 분류는 빈 상태 안내를 표시합니다.
+연락처는 `email`과 `orcid`에서 수정합니다. 논문과 학회 발표의 `category`는 `under-reviews`, `international-journals`, `domestic-journals`, `international-proceedings`, `domestic-proceedings` 중 하나를 사용합니다. 특허·발명 항목은 `patents`에서 제목, 확인된 상태, 기술 요약과 특징을 수정합니다. 개인정보와 원본 신고서는 저장소에 포함하지 않습니다. 등록된 항목이 없는 분류는 빈 상태 안내를 표시합니다.
